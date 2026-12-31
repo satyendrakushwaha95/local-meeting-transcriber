@@ -1,0 +1,54 @@
+# Makes release/Meeting Transcriber Setup <version>.exe with "npm run installer".
+appId: app.meeting-transcriber
+productName: Meeting Transcriber
+copyright: ''
+electronDist: node_modules/electron/dist
+directories: { output: release, buildResources: build }
+files:
+  - dist/**
+  - config/**
+  - '!dist/tools{,/**}'
+  - '!dist/licences.txt'
+  - '!dist/web/.vite{,/**}'
+extraResources:
+  - { from: dist/licences.txt, to: licences.txt }
+asar: true
+npmRebuild: false
+publish: null
+electronFuses:
+  # The program cannot be turned into a general Node.js, and runs only its own packed and checked code.
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  icon: build/icon.ico
+  electronLanguages: [en-US, en-GB, hi]
+nsis:
+  # Installs for you only, without questions or administrator rights. Settings, models and meetings are never touched.
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: Meeting Transcriber
+  differentialPackage: false
+  packElevateHelper: false
+  include: build/installer.nsh
+# "npm run installer:mac", only on a Mac. It has no Apple developer signature, so it opens without questions only on the
+# Mac that built it, and macOS asks for the permissions again after each new build.
+mac:
+  target: [{ target: dmg, arch: [arm64] }]
+  category: public.app-category.productivity
+  icon: build/icon.png
+  minimumSystemVersion: '14.2'
+  identity: '-'
+  hardenedRuntime: false
+  # Windows gets these beside the program. A Mac app has no such folder.
+  extraResources:
+    - { from: node_modules/electron/dist/LICENSE, to: LICENSE.electron.txt }
+    - { from: node_modules/electron/dist/LICENSES.chromium.html, to: LICENSES.chromium.html }
+  extendInfo:
+    NSMicrophoneUsageDescription: Records your side of the meeting. Recordings stay on this Mac.
+    NSAudioCaptureUsageDescription: Records the other side of the meeting. Recordings stay on this Mac.

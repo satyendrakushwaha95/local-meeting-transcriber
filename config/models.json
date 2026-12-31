@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "models": [
+    {
+      "id": "tinyasr-en",
+      "name": "TinyASR English",
+      "engine": "tinyasr-wasm",
+      "architecture": "tinyasr",
+      "roles": [
+        "live",
+        "final"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "it",
+        "pt"
+      ],
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/dkaraush/tinyasr/blob/main/LICENSE"
+      },
+      "includes": [
+        {
+          "name": "Silero VAD",
+          "licence": {
+            "spdx": "MIT",
+            "url": "https://github.com/snakers4/silero-vad/blob/master/LICENSE"
+          }
+        }
+      ],
+      "runtime": "tinyasr c2e03f2",
+      "downloads": [
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/en-es-it-pt.tzf.gz",
+          "bytes": 32201841,
+          "sha256": "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20",
+          "saveAs": "en-es-it-pt.tzf.gz"
+        },
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/silero_vad.onnx.gz",
+          "bytes": 1936861,
+          "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+          "saveAs": "silero_vad.onnx.gz"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/web/tinyasr-relaxed.wasm",
+          "bytes": 881201,
+          "sha256": "02f5b68c069a71596817992adfdfeb1657e979b39fdb9463c48ecbef7acf1e1d",
+          "saveAs": "tinyasr-relaxed.wasm"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "saveAs": "LICENSE"
+        },
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+          "bytes": 643854,
+          "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+          "saveAs": "silero_vad.onnx"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/snakers4/silero-vad/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4/LICENSE",
+          "bytes": 1075,
+          "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+          "saveAs": "LICENSE.silero-vad"
+        }
+      ],
+      "files": {
+        "wasm": "tinyasr-relaxed.wasm",
+        "model": "en-es-it-pt.tzf.gz",
+        "modelVad": "silero_vad.onnx.gz",
+        "vad": "silero_vad.onnx"
+      }
+    },
+    {
+      "id": "tinyasr-hi",
+      "name": "TinyASR Hindi",
+      "engine": "tinyasr-wasm",
+      "architecture": "tinyasr",
+      "roles": [
+        "live",
+        "final"
+      ],
+      "languages": [
+        "hi",
+        "mr",
+        "ur"
+      ],
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/dkaraush/tinyasr/blob/main/LICENSE"
+      },
+      "includes": [
+        {
+          "name": "Silero VAD",
+          "licence": {
+            "spdx": "MIT",
+            "url": "https://github.com/snakers4/silero-vad/blob/master/LICENSE"
+          }
+        }
+      ],
+      "runtime": "tinyasr c2e03f2",
+      "downloads": [
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/hi-mr-ur.tzf.gz",
+          "bytes": 31845582,
+          "sha256": "e3e961db0dfb0fc7508b70015280a1e7aae97d5a458840ca08b7d475e59a94ed",
+          "saveAs": "hi-mr-ur.tzf.gz"
+        },
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/silero_vad.onnx.gz",
+          "bytes": 1936861,
+          "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+          "saveAs": "silero_vad.onnx.gz"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/web/tinyasr-relaxed.wasm",
+          "bytes": 881201,
+          "sha256": "02f5b68c069a71596817992adfdfeb1657e979b39fdb9463c48ecbef7acf1e1d",
+          "saveAs": "tinyasr-relaxed.wasm"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "saveAs": "LICENSE"
+        },
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+          "bytes": 643854,
+          "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+          "saveAs": "silero_vad.onnx"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/snakers4/silero-vad/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4/LICENSE",
+          "bytes": 1075,
+          "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+          "saveAs": "LICENSE.silero-vad"
+        }
+      ],
+      "files": {
+        "wasm": "tinyasr-relaxed.wasm",
+        "model": "hi-mr-ur.tzf.gz",
+        "modelVad": "silero_vad.onnx.gz",
+        "vad": "silero_vad.onnx"
+      }
+    },
+    {
+      "id": "qwen3-asr-0.6b-int8",
+      "name": "Qwen3-ASR 0.6B",
+      "engine": "sherpa-offline",
+      "architecture": "qwen3-asr",
+      "roles": [
+        "final"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "zh",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "ja",
+        "ko",
+        "ru",
+        "ar"
+      ],
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"
+      },
+      "includes": [
+        {
+          "name": "Silero VAD",
+          "licence": {
+            "spdx": "MIT",
+            "url": "https://github.com/snakers4/silero-vad/blob/master/LICENSE"
+          }
+        }
+      ],
+      "runtime": "sherpa-onnx 2.0.4",
+      "downloads": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.tar.bz2",
+          "bytes": 878702423,
+          "sha256": "393f8a14e2f5fb96746aaab342997a40641001fbd5bf9592a080a8329178ee96",
+          "unpack": "tar.bz2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/QwenLM/Qwen3-ASR/7c6daf77a2421100f5fb066495372c00129d39ff/LICENSE",
+          "bytes": 11343,
+          "sha256": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655",
+          "saveAs": "LICENSE"
+        },
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+          "bytes": 643854,
+          "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+          "saveAs": "silero_vad.onnx"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/snakers4/silero-vad/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4/LICENSE",
+          "bytes": 1075,
+          "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+          "saveAs": "LICENSE.silero-vad"
+        }
+      ],
+      "files": {
+        "convFrontend": "conv_frontend.onnx",
+        "encoder": "encoder.int8.onnx",
+        "decoder": "decoder.int8.onnx",
+        "tokenizer": "tokenizer",
+        "vad": "silero_vad.onnx"
+      }
+    },
+    {
+      "id": "whisper-large-v3-turbo-int8",
+      "name": "Whisper large-v3 Turbo",
+      "engine": "sherpa-offline",
+      "architecture": "whisper",
+      "roles": [
+        "final"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "zh",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "it",
+        "ja",
+        "ko",
+        "ru",
+        "ar",
+        "bn",
+        "gu",
+        "kn",
+        "ml",
+        "mr",
+        "pa",
+        "ta",
+        "te",
+        "ur"
+      ],
+      "licence": {
+        "spdx": "MIT",
+        "url": "https://huggingface.co/openai/whisper-large-v3-turbo"
+      },
+      "includes": [
+        {
+          "name": "Silero VAD",
+          "licence": {
+            "spdx": "MIT",
+            "url": "https://github.com/snakers4/silero-vad/blob/master/LICENSE"
+          }
+        }
+      ],
+      "runtime": "sherpa-onnx 2.0.4",
+      "downloads": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2",
+          "bytes": 563790207,
+          "sha256": "b11acbbcd660b44a8e0df33724feb5aaa709cf65668f2823d59f656312544f22",
+          "unpack": "tar.bz2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE",
+          "bytes": 1063,
+          "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+          "saveAs": "LICENSE"
+        },
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+          "bytes": 643854,
+          "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+          "saveAs": "silero_vad.onnx"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/snakers4/silero-vad/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4/LICENSE",
+          "bytes": 1075,
+          "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+          "saveAs": "LICENSE.silero-vad"
+        }
+      ],
+      "files": {
+        "encoder": "turbo-encoder.int8.onnx",
+        "decoder": "turbo-decoder.int8.onnx",
+        "tokens": "turbo-tokens.txt",
+        "vad": "silero_vad.onnx"
+      }
+    },
+    {
+      "id": "campplus-zh-en",
+      "name": "CAM++ voices",
+      "engine": "sherpa-speakers",
+      "architecture": "campplus",
+      "roles": [
+        "speakers"
+      ],
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://modelscope.cn/models/iic/speech_campplus_sv_zh_en_16k-common_advanced"
+      },
+      "includes": [
+        {
+          "name": "Silero VAD",
+          "licence": {
+            "spdx": "MIT",
+            "url": "https://github.com/snakers4/silero-vad/blob/master/LICENSE"
+          }
+        }
+      ],
+      "runtime": "sherpa-onnx 2.0.4",
+      "downloads": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+          "bytes": 28281165,
+          "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+          "saveAs": "campplus.onnx"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/modelscope/3D-Speaker/065629c313eaf1a01c65c640c46d77e61e9607b4/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "saveAs": "LICENSE"
+        },
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+          "bytes": 643854,
+          "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+          "saveAs": "silero_vad.onnx"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/snakers4/silero-vad/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4/LICENSE",
+          "bytes": 1075,
+          "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+          "saveAs": "LICENSE.silero-vad"
+        }
+      ],
+      "files": {
+        "model": "campplus.onnx",
+        "vad": "silero_vad.onnx"
+      }
+    }
+  ],
+  "rewriters": [
+    {
+      "id": "qwen3.5-4b",
+      "name": "Qwen3.5 4B",
+      "ollama": "qwen3.5:4b-q4_K_M",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "bytes": 3324173934,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://ollama.com/library/qwen3.5"
+      }
+    },
+    {
+      "id": "qwen3.5-2b",
+      "name": "Qwen3.5 2B",
+      "ollama": "qwen3.5:2b",
+      "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+      "bytes": 2683396812,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://ollama.com/library/qwen3.5"
+      }
+    },
+    {
+      "id": "gemma4-e2b",
+      "name": "Gemma 4 E2B",
+      "ollama": "gemma4:e2b-it-qat",
+      "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "bytes": 4336358185,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://ollama.com/library/gemma4"
+      }
+    }
+  ]
+}

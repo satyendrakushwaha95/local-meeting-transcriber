@@ -1,0 +1,6 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+native/tinyasr/target/
+native/tinyasr/Cargo.lock

@@ -1,0 +1,4 @@
+Good morning everyone. Thanks for joining. Today I would like to review the release plan for the billing service and agree who does what before Friday.
+Sure. The payment gateway changes are finished, but we still have two failing tests in the invoice module. I expect to fix both by Wednesday afternoon.
+Okay. What is causing the failures? Is it the new tax calculation, or is it the old rounding problem that we saw in March?
+It is the rounding problem. When an order has more than fifty items, the total can be wrong by one cent. We should calculate the tax for each line and then add the results.

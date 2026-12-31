@@ -1,0 +1,12 @@
+नमस्ते everyone, आज की meeting में हम release plan discuss करेंगे।
+हाँ, मैंने कल staging server पर नया build deploy कर दिया है, लेकिन login page अभी भी बहुत slow है।
+ठीक है, क्या तुमने database query check की थी? मुझे लगता है कि index missing है।
+जी, मैंने check किया, customer table पर index नहीं था। मैं आज शाम तक fix कर दूँगी।
+बढ़िया। और payment gateway का क्या status है? Client ने पूछा था कि testing कब तक complete होगी।
+Testing लगभग अस्सी percent हो गई है। दो bugs बाकी हैं, एक refund वाला और एक invoice के format का।
+We cannot delay the release beyond Friday, इसलिए refund वाला bug पहले ठीक करो।
+समझ गई। मुझे design team से थोड़ी help चाहिए, क्योंकि invoice का layout mobile पर टूट रहा है।
+मैं उनसे बात करता हूँ और तुम्हें email भेज देता हूँ। क्या हमें marketing team को भी बताना चाहिए?
+हाँ, उन्हें बताना ज़रूरी है, क्योंकि campaign सोमवार से शुरू हो रहा है।
+Okay, तो action items ये हैं। तुम index और refund bug fix करोगी, और मैं design team से follow up करूँगा।
+ठीक है, मैं कल सुबह तक update share कर दूँगी। Thank you.

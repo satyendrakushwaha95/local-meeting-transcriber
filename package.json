@@ -1,0 +1,41 @@
+{
+  "name": "meeting-transcriber",
+  "version": "0.5.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Records meetings and transcribes them on this computer with open-source models",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "postinstall": "install-electron",
+    "build": "tsc -p tsconfig.json && vite build --logLevel warn && node -e \"require('fs').copyFileSync('src/capture/index.html','dist/capture/index.html')\"",
+    "start": "npm run build && electron .",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p src/ui/tsconfig.json",
+    "test": "vitest run --project unit",
+    "test:app": "npm run build && vitest run --project app",
+    "installer": "npm run check && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && npm run build && node tools/licences.mjs && electron-builder --win",
+    "installer:mac": "npm run check && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && npm run build && node tools/licences.mjs && electron-builder --mac",
+    "test:endurance": "npm run build && vitest run --project endurance --silent=false",
+    "test:installer": "vitest run --project installer",
+    "evaluate": "npm run --silent build && electron dist/tools/evaluate.js"
+  },
+  "dependencies": {
+    "sherpa-onnx-node": "2.0.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "axe-core": "4.14.1",
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0",
+    "mediabunny": "1.66.8",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

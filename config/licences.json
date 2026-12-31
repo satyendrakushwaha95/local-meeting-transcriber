@@ -1,0 +1,15 @@
+{
+  "comment": "SPDX identifiers of licences approved by the Open Source Initiative. A model or component with any other licence is refused.",
+  "approved": [
+    "Apache-2.0",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MPL-2.0",
+    "GPL-2.0-only",
+    "GPL-3.0-only",
+    "LGPL-3.0-only",
+    "AGPL-3.0-only"
+  ]
+}

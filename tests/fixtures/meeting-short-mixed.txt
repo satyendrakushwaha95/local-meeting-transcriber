@@ -1,0 +1,5 @@
+नमस्ते everyone, आज की meeting में हम release plan discuss करेंगे।
+हाँ, मैंने कल staging server पर नया build deploy कर दिया है, लेकिन login page अभी भी बहुत slow है।
+Testing लगभग अस्सी percent हो गई है। दो bugs बाकी हैं, एक refund वाला और एक invoice के format का।
+We cannot delay the release beyond Friday, इसलिए refund वाला bug पहले ठीक करो।
+Okay, तो action items ये हैं। तुम index और refund bug fix करोगी, और मैं design team से follow up करूँगा।
