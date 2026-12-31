@@ -13,7 +13,7 @@ It needs Android 10 or later on a 64-bit (arm64) phone. The app is about 34 MB.
 
 ## Install
 
-1. On the phone, [download the app](https://github.com/satyendrakushwaha95/local-meeting-transcriber/releases/tag/voice-typing-v0.2.0) and open the file. It is called `Voice-Typing-0.2.0.apk` so that the link stays the same, but it installs version 0.3.0. Android asks you to allow installing from that source.
+1. On the phone, [download the app](https://github.com/satyendrakushwaha95/local-meeting-transcriber/releases/tag/voice-typing-v0.2.0) (`Voice-Typing-0.3.0.apk`) and open the file. Android asks you to allow installing from that source.
 2. Open Voice Typing, tap **Record a note**, and allow the microphone. Notes now work.
 3. To type in other apps, tap the settings button at the top of the list, then **Turn on** beside **Floating panda**. Turn on **Voice Typing** in Accessibility settings. If Android calls it a restricted setting, open App info, tap ⋮, choose **Allow restricted settings**, and try again.
 
