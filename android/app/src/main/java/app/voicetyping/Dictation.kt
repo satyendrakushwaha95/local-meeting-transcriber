@@ -20,6 +20,8 @@ class Dictation(private val context: Context, private val listener: Listener, pr
     interface Listener {
         /** Sound is arriving, so it is time to speak. */
         fun onListening()
+        /** How loud it is just now, from 0 to 1, every [WaveView.EVERY_MS]. */
+        fun onLevel(level: Float) {}
         fun onHeard(text: String)
         /** The microphone is off; the last words are being worked out. */
         fun onStopped()
@@ -75,6 +77,7 @@ class Dictation(private val context: Context, private val listener: Listener, pr
                 mic.startRecording()
                 check(mic.recordingState == AudioRecord.RECORDSTATE_RECORDING) { "The microphone did not start" }
                 val chunk = ShortArray(CHUNK)
+                val loudness = Loudness()
                 // People tap while the last word is still ending, so it listens a moment longer.
                 var after = AFTER_STOP
                 var first = true
@@ -82,6 +85,11 @@ class Dictation(private val context: Context, private val listener: Listener, pr
                     val n = mic.read(chunk, 0, chunk.size)
                     check(n >= 0) { "The microphone stopped with error $n" }
                     if (first) { first = false; tell(r) { onListening() } }
+                    if (!r.stopped) {
+                        val (earlier, later) = loudness.of(chunk, 0, n / 2) to loudness.of(chunk, n / 2, n - n / 2)
+                        tell(r) { onLevel(earlier) }
+                        main.postDelayed({ if (run === r && !r.stopped) listener.onLevel(later) }, WaveView.EVERY_MS.toLong())
+                    }
                     val audio = chunk.copyOf(n)
                     engine.post { attempt(r) { r.samples += n; hear(r, audio); endIfQuiet(r) } }
                 }

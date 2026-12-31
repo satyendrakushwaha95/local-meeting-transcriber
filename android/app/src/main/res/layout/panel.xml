@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="vertical" android:padding="12dp" android:background="@drawable/panel">
-    <TextView android:id="@+id/said" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="5" android:gravity="bottom"
-        android:textColor="@color/ink" android:textSize="16sp" android:accessibilityLiveRegion="polite" />
-    <Button android:id="@+id/cancel" style="@style/Quiet" android:layout_gravity="end" android:layout_marginTop="4dp" android:background="?android:attr/selectableItemBackground" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="@string/cancel" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bubble" android:orientation="vertical" android:padding="10dp">
+    <TextView android:id="@+id/said" style="@style/Words" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="6dp" android:layout_marginBottom="6dp" android:maxLines="5" android:textColor="@color/on_grove" android:textSize="18sp" android:accessibilityLiveRegion="polite" />
+    <LinearLayout android:id="@+id/speaking" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/cancel" style="@style/Icon" android:background="@drawable/round_grove" android:src="@drawable/close" android:tint="@color/on_grove" android:contentDescription="@string/cancel" />
+        <app.voicetyping.WaveView android:id="@+id/wave" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_weight="1" android:importantForAccessibility="no" />
+        <ImageButton android:id="@+id/finish" style="@style/Icon" android:background="@drawable/round_voice" android:src="@drawable/check" android:tint="@color/on_voice" android:contentDescription="@string/stop_and_write" />
+    </LinearLayout>
 </LinearLayout>

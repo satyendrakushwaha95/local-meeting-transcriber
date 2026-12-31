@@ -11,6 +11,11 @@ class Choices(context: Context) {
         get() = saved.getBoolean("askedToNotify", false)
         set(value) = saved.edit().putBoolean("askedToNotify", value).apply()
 
+    /** Whether the user has put away the card about typing in other apps. */
+    var typingCardHidden: Boolean
+        get() = saved.getBoolean("typingCardHidden", false)
+        set(value) = saved.edit().putBoolean("typingCardHidden", value).apply()
+
     /** Where the button is: which side, and how far down from 0 to 1. */
     var onLeft: Boolean
         get() = saved.getBoolean("left", false)

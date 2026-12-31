@@ -16,8 +16,8 @@ android {
         applicationId = "app.voicetyping"
         minSdk = oldestAndroid
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     // Signed with this computer's own debug key, which is enough to install the app yourself but not for a store.
@@ -101,7 +101,7 @@ abstract class BuildNative : DefaultTask() {
         exec.exec {
             workingDir = folder.get().asFile
             commandLine(clang.path, "--target=aarch64-linux-android${oldestAndroid.get()}", "-O2", "-Wall", "-fPIC", "-shared", "-s", "-Wl,--gc-sections", "-Wl,--exclude-libs,ALL",
-                "-Wl,-z,max-page-size=16384", "bridge.c", File(target, "aarch64-linux-android/release/libtinyasr.a").path, "-lm", "-ldl", "-o", library.path)
+                "-Wl,-z,max-page-size=16384", "bridge.c", File(target, "aarch64-linux-android/release/libtinyasr.a").path, "-lm", "-ldl", "-landroid", "-o", library.path)
         }
     }
 }
@@ -109,7 +109,7 @@ abstract class BuildNative : DefaultTask() {
 val bundleModels = tasks.register<BundleModels>("bundleModels") {
     catalogue = rootProject.file("../config/models.json")
     downloads = layout.buildDirectory.dir("downloads")
-    licences.from(listOf("licences.txt", "licence-silero-vad.txt", "tinyasr/LICENSE").map { rootProject.file("native/$it") })
+    licences.from(listOf("licences.txt", "licence-silero-vad.txt", "licence-anek.txt", "tinyasr/LICENSE").map { rootProject.file("native/$it") })
 }
 val buildNative = tasks.register<BuildNative>("buildNative") {
     folder = rootProject.file("native")

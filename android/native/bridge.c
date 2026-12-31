@@ -1,5 +1,6 @@
 /* The app's side of TinyASR's C interface. Recognition calls block, and must all come from one thread. */
 #define _GNU_SOURCE
+#include <android/asset_manager_jni.h>
 #include <jni.h>
 #include <sched.h>
 #include <stdio.h>
@@ -48,14 +49,23 @@ static jbyteArray text(JNIEnv *env, const char *s) {
     return out;
 }
 
-JNIEXPORT jlong JNICALL Java_app_voicetyping_TinyAsr_load(JNIEnv *env, jobject self, jbyteArray model, jbyteArray vad) {
-    char err[512] = "";
-    jsize model_size = (*env)->GetArrayLength(env, model), vad_size = (*env)->GetArrayLength(env, vad);
-    jbyte *m = (*env)->GetByteArrayElements(env, model, NULL), *v = (*env)->GetByteArrayElements(env, vad, NULL);
+/* The pack is read here and not in Kotlin, because it is almost as big as all the memory that some phones give an app's Kotlin side. */
+JNIEXPORT jlong JNICALL Java_app_voicetyping_TinyAsr_load(JNIEnv *env, jobject self, jobject assets, jstring model, jstring vad) {
+    char err[512] = "The speech pack could not be read";
+    AAssetManager *manager = AAssetManager_fromJava(env, assets);
+    jstring names[2] = { model, vad };
+    AAsset *files[2] = { NULL, NULL };
+    const uint8_t *bytes[2] = { NULL, NULL };
+    for (int i = 0; i < 2; i++) {
+        const char *name = (*env)->GetStringUTFChars(env, names[i], NULL);
+        if (name == NULL) break;
+        files[i] = AAssetManager_open(manager, name, AASSET_MODE_BUFFER);
+        (*env)->ReleaseStringUTFChars(env, names[i], name);
+        if (files[i] != NULL) bytes[i] = AAsset_getBuffer(files[i]);
+    }
     tinyasr_models *models = NULL;
-    if (m != NULL && v != NULL) models = tinyasr_load((const uint8_t *) m, model_size, (const uint8_t *) v, vad_size, err, sizeof err);
-    if (m != NULL) (*env)->ReleaseByteArrayElements(env, model, m, JNI_ABORT);
-    if (v != NULL) (*env)->ReleaseByteArrayElements(env, vad, v, JNI_ABORT);
+    if (bytes[0] != NULL && bytes[1] != NULL) models = tinyasr_load(bytes[0], AAsset_getLength(files[0]), bytes[1], AAsset_getLength(files[1]), err, sizeof err);
+    for (int i = 0; i < 2; i++) if (files[i] != NULL) AAsset_close(files[i]);
     if (models == NULL) {
         if (!(*env)->ExceptionCheck(env)) fail(env, err);
         return 0;

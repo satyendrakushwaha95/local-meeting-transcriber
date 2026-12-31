@@ -1,20 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="App" parent="@android:style/Theme.DeviceDefault.DayNight">
-        <item name="android:windowActionBar">false</item><item name="android:windowNoTitle">true</item>
-        <item name="android:colorAccent">@color/accent</item><item name="android:colorPrimary">@color/accent</item>
-        <item name="android:windowBackground">@color/paper</item><item name="android:textColorPrimary">@color/ink</item>
-        <item name="android:statusBarColor">@color/paper</item><item name="android:navigationBarColor">@color/paper</item>
-        <item name="android:windowLightStatusBar">@bool/light</item><item name="android:windowLightNavigationBar">@bool/light</item>
+    <style name="AppBase" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item><item name="android:windowNoTitle">true</item><item name="android:fontFamily">@font/anek</item>
+        <item name="android:colorAccent">@color/bamboo</item><item name="android:colorPrimary">@color/bamboo</item><item name="android:colorControlHighlight">@color/press</item>
+        <item name="android:windowBackground">@color/mist</item><item name="android:textColorPrimary">@color/ink</item><item name="android:textColorHint">@color/soft</item>
+        <item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
-    <style name="Heading"><item name="android:textSize">18sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/ink</item>
-        <item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:layout_marginTop">28dp</item><item name="android:accessibilityHeading">true</item></style>
-    <style name="Body"><item name="android:textSize">15sp</item><item name="android:textColor">@color/soft</item><item name="android:lineSpacingMultiplier">1.15</item>
-        <item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:layout_marginTop">4dp</item></style>
-    <style name="Step"><item name="android:textSize">16sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/ink</item></style>
-    <style name="Action"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:minHeight">48dp</item><item name="android:layout_marginTop">8dp</item>
-        <item name="android:background">@drawable/action</item><item name="android:textColor">@color/on_accent</item><item name="android:textAllCaps">false</item><item name="android:paddingStart">18dp</item><item name="android:paddingEnd">18dp</item><item name="android:stateListAnimator">@null</item></style>
-    <style name="Quiet" parent="Action"><item name="android:background">@drawable/choice</item><item name="android:textColor">@color/choice_text</item></style>
-    <style name="Record" parent="Action"><item name="android:background">@drawable/record</item><item name="android:textColor">@color/on_button</item><item name="android:minHeight">56dp</item><item name="android:minWidth">180dp</item><item name="android:textSize">17sp</item></style>
-    <style name="Icon"><item name="android:layout_width">48dp</item><item name="android:layout_height">48dp</item><item name="android:background">?android:attr/selectableItemBackgroundBorderless</item></style>
+    <style name="App" parent="AppBase"><item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item></style>
+    <style name="Sheet" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowIsFloating">true</item><item name="android:windowNoTitle">true</item><item name="android:windowActionBar">false</item><item name="android:fontFamily">@font/anek</item><item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:colorControlHighlight">@color/press</item><item name="android:windowAnimationStyle">@style/SheetMoves</item>
+    </style>
+    <style name="SheetMoves"><item name="android:windowEnterAnimation">@anim/sheet_in</item><item name="android:windowExitAnimation">@anim/sheet_out</item></style>
+
+    <style name="Words"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/ink</item><item name="android:textSize">17sp</item></style>
+    <style name="Words.Large"><item name="android:fontFamily">@font/anek_wide</item><item name="android:textSize">38sp</item><item name="android:lineSpacingMultiplier">0.95</item><item name="android:accessibilityHeading">true</item></style>
+    <style name="Words.Section"><item name="android:textSize">20sp</item><item name="android:textFontWeight">700</item><item name="android:accessibilityHeading">true</item></style>
+    <style name="Words.Name"><item name="android:textFontWeight">700</item></style>
+    <style name="Words.Soft"><item name="android:textColor">@color/soft</item><item name="android:textSize">16sp</item></style>
+    <style name="Words.Small"><item name="android:textColor">@color/soft</item><item name="android:textSize">14sp</item></style>
+
+    <style name="Icon"><item name="android:layout_width">48dp</item><item name="android:layout_height">48dp</item><item name="android:scaleType">center</item><item name="android:background">?android:attr/selectableItemBackgroundBorderless</item></style>
+    <style name="Pill"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">48dp</item><item name="android:background">@drawable/pill</item><item name="android:textColor">@color/on_bamboo</item><item name="android:textFontWeight">700</item><item name="android:fontFamily">@font/anek</item>
+        <item name="android:textSize">16sp</item><item name="android:textAllCaps">false</item><item name="android:paddingStart">22dp</item><item name="android:paddingEnd">22dp</item><item name="android:stateListAnimator">@null</item></style>
+    <style name="Pill.Quiet"><item name="android:background">@drawable/quiet_pill</item><item name="android:textColor">@color/ink</item></style>
+    <style name="Row"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:minHeight">72dp</item><item name="android:gravity">center_vertical</item><item name="android:orientation">horizontal</item><item name="android:paddingStart">20dp</item><item name="android:paddingEnd">16dp</item><item name="android:paddingTop">12dp</item><item name="android:paddingBottom">12dp</item></style>
 </resources>

@@ -81,6 +81,8 @@ class NoteRecorder : Service(), Dictation.Listener {
         changed()
     }
 
+    override fun onLevel(level: Float) = levels.toList().forEach { it(level) }
+
     override fun onHeard(text: String) {
         val r = now ?: return
         r.heard = text
@@ -157,6 +159,8 @@ class NoteRecorder : Service(), Dictation.Listener {
         var problem: Pair<Long, Int>? = null
             private set
         val watchers = mutableSetOf<() -> Unit>()
+        /** They are told how loud it is, from 0 to 1, many times a second. */
+        val levels = mutableSetOf<(Float) -> Unit>()
 
         fun start(context: Context, note: Long) { context.startForegroundService(Intent(context, NoteRecorder::class.java).putExtra(NOTE, note)) }
         fun stop(context: Context) { if (now != null) context.startService(Intent(context, NoteRecorder::class.java).setAction(STOP)) }

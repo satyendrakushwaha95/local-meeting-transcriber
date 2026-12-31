@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In a frame of its own, because a list ignores the margins of its rows. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="16dp">
+    <LinearLayout android:id="@+id/typing_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/grove_card" android:gravity="center_vertical" android:paddingStart="20dp" android:paddingTop="16dp" android:paddingBottom="16dp" android:paddingEnd="8dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView style="@style/Words.Section" android:textColor="@color/on_grove" android:text="@string/typing_title" />
+            <TextView style="@style/Words.Soft" android:textColor="@color/on_grove_soft" android:text="@string/typing_offer" />
+        </LinearLayout>
+        <ImageButton android:id="@+id/typing_hide" style="@style/Icon" android:src="@drawable/close" android:tint="@color/on_grove_soft" android:contentDescription="@string/hide" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A panda in bamboo. Pink, the panda's tongue, is only used while something is being said. -->
 <resources>
-    <color name="paper">#FFFFFF</color><color name="side">#F2F3F1</color><color name="ink">#1D2124</color><color name="soft">#5C656A</color>
-    <color name="line">#DADEDB</color><color name="accent">#1D6158</color><color name="on_accent">#FFFFFF</color><color name="red">#B3261E</color><color name="on_red">#FFFFFF</color>
-    <color name="icon">#1D6158</color>
+    <color name="mist">#E6EFE8</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="ink">#10281D</color>
+    <color name="soft">#4C6759</color>
+    <color name="line">#D3E0D7</color>
+    <color name="bamboo">#17613F</color>
+    <color name="on_bamboo">#FFFFFF</color>
+    <color name="tongue">#D23C58</color>
+    <color name="on_tongue">#FFFFFF</color>
+    <!-- The surface to speak to. It is the same in the light and the dark theme. -->
+    <color name="grove">#12402B</color>
+    <color name="grove_raised">#1E5A3E</color>
+    <color name="on_grove">#FFFFFF</color>
+    <color name="on_grove_soft">#9CC4AE</color>
+    <color name="voice">#FF9AA8</color>
+    <color name="on_voice">#3A0A14</color>
+    <color name="panda_rim">#00FFFFFF</color>
+    <color name="icon">#17613F</color>
+    <color name="press">#26888888</color>
 </resources>

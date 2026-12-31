@@ -12,11 +12,16 @@ Silero VAD (speech detection)
 Copyright (c) 2020-present Silero Team
 MIT License, printed below
 
+Anek Devanagari (the letters)
+https://github.com/EkType/Anek
+Copyright 2021 The Anek Project Authors
+SIL Open Font License 1.1, printed below. This app uses three weights and one width of it, with less space between lines.
+
 Kotlin standard library
 Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors
 Apache License 2.0
 
-Material Icons (microphone, stop, back, share and menu)
+Material Icons
 Copyright Google LLC
 Apache License 2.0
 

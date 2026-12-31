@@ -3,6 +3,7 @@ package app.voicetyping
 import android.Manifest
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.InputMethod
+import android.animation.ValueAnimator
 import android.annotation.TargetApi
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -10,7 +11,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.PixelFormat
-import android.graphics.drawable.AnimationDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -100,9 +100,6 @@ class TypingService : AccessibilityService(), Dictation.Listener {
     private fun addWindows() {
         val themed = ContextThemeWrapper(this, R.style.App)
         button = FloatingButton(themed).apply {
-            setBackgroundResource(R.drawable.button)
-            val p = dp(8)
-            setPadding(p, p, p, p)
             setOnClickListener { tapped() }
             onDrag = { dx, dy -> buttonAt.x += dx; buttonAt.y += dy; keepOnScreen(); windows.updateViewLayout(this, buttonAt); placePanel() }
             onDrop = ::settle
@@ -110,6 +107,7 @@ class TypingService : AccessibilityService(), Dictation.Listener {
         panel = LayoutInflater.from(themed).inflate(R.layout.panel, null).apply {
             visibility = View.GONE
             findViewById<View>(R.id.cancel).setOnClickListener { dictation.cancel(); change(State.READY); hidePanel.run() }
+            findViewById<View>(R.id.finish).setOnClickListener { if (state == State.LISTENING) tapped() }
         }
         val flags = LayoutParams.FLAG_NOT_FOCUSABLE or LayoutParams.FLAG_LAYOUT_IN_SCREEN
         val size = dp(BUTTON)
@@ -120,7 +118,7 @@ class TypingService : AccessibilityService(), Dictation.Listener {
             y = (choices.height * screenHeight).toInt()
         }
         keepOnScreen()
-        panelAt = LayoutParams(minOf(screenWidth - dp(16), dp(480)), LayoutParams.WRAP_CONTENT, LayoutParams.TYPE_ACCESSIBILITY_OVERLAY, flags, PixelFormat.TRANSLUCENT)
+        panelAt = LayoutParams(wide, LayoutParams.WRAP_CONTENT, LayoutParams.TYPE_ACCESSIBILITY_OVERLAY, flags, PixelFormat.TRANSLUCENT)
         button.visibility = View.GONE
         windows.addView(button, buttonAt)
         windows.addView(panel, panelAt)
@@ -130,6 +128,7 @@ class TypingService : AccessibilityService(), Dictation.Listener {
 
     private fun removeWindows() { windows.removeView(button); windows.removeView(panel) }
 
+    private val wide get() = minOf(screenWidth - dp(16), dp(480))
     private val screenWidth get() = resources.displayMetrics.widthPixels
     private val screenHeight get() = resources.displayMetrics.heightPixels
     private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
@@ -143,15 +142,21 @@ class TypingService : AccessibilityService(), Dictation.Listener {
     private fun settle() {
         choices.onLeft = buttonAt.x + buttonAt.width / 2 < screenWidth / 2
         choices.height = buttonAt.y.toFloat() / screenHeight
-        buttonAt.x = if (choices.onLeft) 0 else screenWidth - buttonAt.width
-        windows.updateViewLayout(button, buttonAt)
+        val moved = button
+        ValueAnimator.ofInt(buttonAt.x, if (choices.onLeft) 0 else screenWidth - buttonAt.width).apply {
+            duration = 260
+            interpolator = settling
+            addUpdateListener { if (moved.isAttachedToWindow) { buttonAt.x = it.animatedValue as Int; windows.updateViewLayout(moved, buttonAt) } }
+            start()
+        }
         placePanel()
     }
 
-    /** Above the button, or below it when the button is near the top. */
+    /** On the side of the button and above it, or below it when the button is near the top. */
     private fun placePanel() {
         val above = buttonAt.y > screenHeight / 3
-        panelAt.gravity = Gravity.CENTER_HORIZONTAL or Gravity.TOP
+        panelAt.gravity = Gravity.TOP or if (buttonAt.x + buttonAt.width / 2 < screenWidth / 2) Gravity.LEFT else Gravity.RIGHT
+        panelAt.x = dp(8)
         panel.measure(View.MeasureSpec.makeMeasureSpec(panelAt.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
         panelAt.y = if (above) maxOf(0, buttonAt.y - panel.measuredHeight) else buttonAt.y + buttonAt.height
         windows.updateViewLayout(panel, panelAt)
@@ -161,26 +166,37 @@ class TypingService : AccessibilityService(), Dictation.Listener {
         if (!ready) return
         val busy = state != State.READY || panel.visibility == View.VISIBLE
         button.visibility = if (busy || canType()) View.VISIBLE else View.GONE
+        // Apps do not always announce that a field is no longer in use, so while the button is there it looks again.
+        main.removeCallbacks(look)
+        if (button.visibility == View.VISIBLE) main.postDelayed(look, LOOK_AGAIN_MS)
     }
 
     private fun change(to: State) {
         state = to
         button.isEnabled = to != State.WRITING
-        button.isActivated = to == State.LISTENING
-        button.alpha = if (to == State.WRITING) 0.5f else 1f
-        // The panda talks while it listens.
-        button.setImageResource(if (to == State.LISTENING) R.drawable.panda_speaking else R.drawable.panda)
-        (button.drawable as? AnimationDrawable)?.start()
+        button.mood = when (to) { State.READY -> PandaView.Mood.RESTING; State.LISTENING -> PandaView.Mood.LISTENING; State.WRITING -> PandaView.Mood.THINKING }
         button.contentDescription = getString(if (to == State.LISTENING) R.string.stop_and_write else R.string.speak)
-        panel.findViewById<View>(R.id.cancel).visibility = if (to == State.READY) View.GONE else View.VISIBLE
+        panel.findViewById<View>(R.id.speaking).visibility = if (to == State.READY) View.GONE else View.VISIBLE
+        panel.findViewById<View>(R.id.finish).visibility = if (to == State.LISTENING) View.VISIBLE else View.INVISIBLE
+        if (to != State.LISTENING) panel.findViewById<WaveView>(R.id.wave).clear()
         button.keepScreenOn = to == State.LISTENING
     }
 
-    private fun say(text: String, leaveAfterMs: Long = 6000) {
+    /** Before there are words, the panel is [small]. */
+    private fun say(text: String, leaveAfterMs: Long = 6000, small: Boolean = false) {
         main.removeCallbacks(hidePanel)
         panel.findViewById<TextView>(R.id.said).text = text
+        panelAt.width = if (small) minOf(wide, dp(248)) else wide
+        val new = panel.visibility != View.VISIBLE
         panel.visibility = View.VISIBLE
         placePanel()
+        if (new && moving) panel.apply {
+            // It comes out of the button.
+            pivotX = if (panelAt.gravity and Gravity.RIGHT != Gravity.RIGHT) 0f else panelAt.width.toFloat()
+            pivotY = if (panelAt.y < buttonAt.y) measuredHeight.toFloat() else 0f
+            scaleX = 0.6f; scaleY = 0.6f; alpha = 0f
+            animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(220).setInterpolator(settling)
+        }
         show()
         if (leaveAfterMs > 0) main.postDelayed(hidePanel, leaveAfterMs)
     }
@@ -195,12 +211,12 @@ class TypingService : AccessibilityService(), Dictation.Listener {
             State.READY -> if (!canType()) {
                 hidePanel.run()
             } else if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-                startActivity(Intent(this, SetupActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                startActivity(Intent(this, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             } else if (NoteRecorder.now != null) {
                 say(getString(R.string.note_is_recording))
             } else {
                 change(State.LISTENING)
-                say(getString(R.string.starting), 0)
+                say(getString(R.string.starting), 0, small = true)
                 dictation.start()
             }
         }
@@ -209,7 +225,12 @@ class TypingService : AccessibilityService(), Dictation.Listener {
     override fun onListening() {
         if (state != State.LISTENING) return
         button.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-        say(getString(R.string.listening), 0)
+        say(getString(R.string.speak_now), 0, small = true)
+    }
+
+    override fun onLevel(level: Float) {
+        button.voice = level
+        panel.findViewById<WaveView>(R.id.wave).add(level)
     }
 
     override fun onHeard(text: String) { if (state == State.LISTENING) say(text, 0) }
@@ -281,7 +302,8 @@ class TypingService : AccessibilityService(), Dictation.Listener {
     }
 
     private companion object {
-        const val BUTTON = 60
+        const val BUTTON = 68
+        const val LOOK_AGAIN_MS = 2000L
         const val MOST_WEB_PARTS = 1000
     }
 }
