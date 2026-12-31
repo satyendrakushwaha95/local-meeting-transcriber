@@ -13,7 +13,7 @@ It needs Android 10 or later on a 64-bit (arm64) phone. The app is about 34 MB.
 
 ## Install
 
-1. Copy the APK to the phone and open it. Android asks you to allow installing from that source.
+1. On the phone, [download the app](https://github.com/satyendrakushwaha95/local-meeting-transcriber/releases/tag/voice-typing-v0.2.0) and open the file. It is called `Voice-Typing-0.2.0.apk` so that the link stays the same, but it installs version 0.3.0. Android asks you to allow installing from that source.
 2. Open Voice Typing, tap **Record a note**, and allow the microphone. Notes now work.
 3. To type in other apps, tap the settings button at the top of the list, then **Turn on** beside **Floating panda**. Turn on **Voice Typing** in Accessibility settings. If Android calls it a restricted setting, open App info, tap ⋮, choose **Allow restricted settings**, and try again.
 
@@ -70,14 +70,14 @@ Two findings from testing with the recordings in `../tests/fixtures`:
 
 ## Tested
 
-On emulators with Android 10, 11 and 17, with recorded speech as the microphone:
+Version 0.3.0 was installed and tried on a real phone, and works there. The detailed checks were on emulators with Android 10, 11 and 17, with recorded speech as the microphone:
 
 - **Notes:** recording with the screen off, from the home screen and while turning the phone; recording more; titles and search; deleting; closing the app by force while recording; sharing, text, PDF and ZIP; dark mode, landscape and the largest text size.
-- **Typing in other apps:** Contacts, Messages, and another app's native and web fields; password and PIN fields; cancelling; dragging. Turning the phone while speaking made the test app drop its text field, so the text was copied instead of written.
+- **Typing in other apps:** Contacts, Messages, and another app's native and web fields; password and PIN fields; cancelling; dragging. Contacts, the other app and the password fields were checked in version 0.2.0. Turning the phone while speaking made the test app drop its text field, so the text was copied instead of written.
 
 On the clean recordings, 4% of the words were wrong in English and 31% in mixed speech. Many of the latter are English words written in Hindi letters, such as रिफंड.
 
-Not tested: a real phone, a real voice, noise, calls, battery use, and apps such as WhatsApp or Gmail.
+Not tested in detail: noisy places, long recordings on a real phone, calls, battery use, and apps such as WhatsApp or Gmail.
 
 ## Licence
 

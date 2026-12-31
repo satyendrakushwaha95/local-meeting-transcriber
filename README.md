@@ -8,7 +8,7 @@ Records meetings and transcribes them on your own computer with open-source mode
 | [Setup and requirements](docs/SETUP.md) | Windows installation, and preparing and testing on a Mac |
 | [Product document](docs/PRODUCT.md) | What it does, how well, and its limits |
 | [Technical design](docs/DESIGN.md) | How it is built, measurements and plan |
-| [Voice Typing for Android](android/README.md) | A separate phone app: notes by voice, and speaking instead of typing in any app |
+| [Voice Typing for Android](android/README.md) | A separate phone app: notes by voice, and speaking instead of typing in any app. [Download](https://github.com/satyendrakushwaha95/local-meeting-transcriber/releases/tag/voice-typing-v0.2.0) |
 
 ## Start
 
